@@ -384,12 +384,6 @@
     } else {
       title
     }
-    // For array numbers, emit counter update BEFORE the figure so that the
-    // counter is set to the correct base value before stepping.
-    if type(number) == array and number.len() > 0 {
-      let target = number.slice(0, -1) + (number.last() - 1,)
-      (frame-counter.update)(target)
-    }
     figure(
       kind: identifier,
       supplement: if supplement == auto { supplement-i18n } else { supplement },
@@ -401,6 +395,12 @@
         (..fig-args) => (kind: "static", value: number)
       },
       {
+        // Keep explicit counter updates inside the figure so that a trailing
+        // label attaches to the figure rather than to a sequence.
+        if type(number) == array and number.len() > 0 {
+          let target = number.slice(0, -1) + (number.last() - 1,)
+          (frame-counter.update)(target)
+        }
         // Step the counter first so that nested child-counter frames (e.g. a corollary
         // placed inside a theorem body) can inherit the correct parent number.
         if numbering != none and (number == auto or type(number) == array) {
