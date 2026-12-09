@@ -76,7 +76,7 @@
 == 开箱即用
 
 ```typst
-#import "@preview/theorion:0.6.0": *
+#import "@preview/theorion:0.6.1": *
 #import cosmos.fancy: *
 // #import cosmos.rainbow: *
 // #import cosmos.clouds: *
