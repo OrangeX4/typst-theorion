@@ -30,7 +30,7 @@
 Just import and use theorion.
 
 ```typst
-#import "@preview/theorion:0.6.0": *
+#import "@preview/theorion:0.6.1": *
 // #import cosmos.simple: *
 #import cosmos.fancy: *
 // #import cosmos.rainbow: *
@@ -51,7 +51,7 @@ Just import and use theorion.
 ## Customization
 
 ```typst
-#import "@preview/theorion:0.6.0": *
+#import "@preview/theorion:0.6.1": *
 #show: show-theorion
 
 // 1. Change the counters and numbering:
@@ -146,7 +146,7 @@ A reference without the title: @thm:euclid[-]; or one with title and number: @th
 ![Theorion Full Example](examples/example.png)
 
 ```typst
-#import "@preview/theorion:0.6.0": *
+#import "@preview/theorion:0.6.1": *
 // #import cosmos.simple: *
 #import cosmos.fancy: *
 // #import cosmos.rainbow: *
@@ -408,7 +408,7 @@ Let's start with the most fundamental definition.
 ### 📄 Simple
 
 ```typst
-#import "@preview/theorion:0.6.0": *
+#import "@preview/theorion:0.6.1": *
 #import cosmos.simple: *
 #show: show-theorion
 ```
@@ -420,7 +420,7 @@ Let's start with the most fundamental definition.
 ### 🌈 Rainbow
 
 ```typst
-#import "@preview/theorion:0.6.0": *
+#import "@preview/theorion:0.6.1": *
 #import cosmos.rainbow: *
 #show: show-theorion
 ```
@@ -438,7 +438,7 @@ Let's start with the most fundamental definition.
 ### ☁️ Clouds
 
 ```typst
-#import "@preview/theorion:0.6.0": *
+#import "@preview/theorion:0.6.1": *
 #import cosmos.clouds: *
 #show: show-theorion
 ```
@@ -460,7 +460,7 @@ Let's start with the most fundamental definition.
 ### ✨ Fancy
 
 ```typst
-#import "@preview/theorion:0.6.0": *
+#import "@preview/theorion:0.6.1": *
 #import cosmos.fancy: *
 #show: show-theorion
 ```
@@ -488,6 +488,13 @@ Theorion provides experimental support for HTML rendering, allowing you to embed
 ![HTML Example](./examples/html.png)
 
 ## Changelog
+
+### 0.6.1
+
+- Fix references to frames with explicit array numbers (e.g. `number: (1, 3)`) while preserving counter continuation ([#46](https://github.com/OrangeX4/typst-theorion/issues/46)).
+- Allow richer-counter updates with a function, like Typst's native counters ([#54](https://github.com/OrangeX4/typst-theorion/pull/54)), including for Touying animations.
+- Add Bengali and Croatian translations ([#53](https://github.com/OrangeX4/typst-theorion/pull/53), [#49](https://github.com/OrangeX4/typst-theorion/pull/49)).
+- Update the Swedish translation ([#43](https://github.com/OrangeX4/typst-theorion/pull/43)).
 
 ### 0.6.0
 
