@@ -23,7 +23,7 @@
   - Complete label and reference system with flexible supplements
   - Optional outline and numbering display
   - Configurable paragraph indentation inside theorem environments
-  - [Touying](https://github.com/touying-typ/touying) animation support
+  - [Touying](https://github.com/touying-typ/touying) animation support ([setup required for animation inside theorem bodies](#touying-animation-support))
 
 ## Quick Start
 
@@ -480,6 +480,39 @@ Let's start with the most fundamental definition.
 ### Contributing your cosmos
 
 Welcome to [open a pull request](https://github.com/OrangeX4/typst-theorion/pulls) and contribute your beautiful cosmos to Theorion!
+
+## Touying animation support
+
+For animation commands such as `#pause` inside theorem bodies, use Touying 0.8.1 and wrap each environment you wish to animate with `touying-reduce.with(...)`. This lets Touying process the body before Theorion renders it in a context. Without the wrapper, a nested pause can fail with an unsupported animation mark error.
+
+Also include the relevant Theorion counter in `config-common(frozen-counters: (...))` so numbering stays consistent across subslides. This example was tested with the published Theorion 0.6.0 package:
+
+```typst
+#import "@preview/touying:0.8.1": *
+#import themes.university: *
+#import "@preview/theorion:0.6.0": *
+#import cosmos.clouds: *
+#show: show-theorion
+#show: university-theme.with(
+  aspect-ratio: "16-9",
+  config-common(frozen-counters: (theorem-counter,)),
+)
+#let proposition = touying-reduce.with(proposition)
+
+= Example
+
+#proposition[
+  The formula:
+  #pause
+  $ x+y=z $
+]
+
+#pagebreak(weak: true)
+
+#proposition[Next proposition.]
+```
+
+The first proposition retains its number when the formula is revealed; the next proposition advances the counter once. Apply the same wrapper separately to other animated environments (such as `theorem`, `lemma`, and `proof`). See [Touying's integration guide](https://github.com/touying-typ/touying/blob/0.8.1/docs/en/integration/theorion.md#animation-inside-a-theorem) for additional examples and counter caveats.
 
 ## Experimental HTML Support
 
